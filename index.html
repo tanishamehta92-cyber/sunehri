@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunehri | Modern Indian Heirlooms</title>
+<meta name="claude:search" content="A one-page website for Sunehri, a small label making hand-embroidered zardozi potli bags. Visitors browse one-of-a-kind pieces, see which are available or sold, and enquire on WhatsApp. White pages with gold serif lettering, drifting gold sparkles, a scrolling photo strip and tilted photo cards, like a boutique lookbook.">
+<meta name="description" content="Sunehri — hand-embroidered zardozi potlis and heirloom pieces. Made to be passed down.">
+<link rel="icon" href="images/sprig.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#faf6ee;--ink:#2b251d;--mute:#6f6658;--gold:#a87b2c;--gold2:#d8b467;--line:#eadfca;--taupe:#6c6252;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(36px,5vw,52px)}
+a{color:inherit}img{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(168,123,44,.22)}
+.btn.solid{background:var(--gold);color:#fff}.btn.solid:hover{background:#94691f}
+.btn.line{background:#fff;color:var(--gold)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark img{height:40px;width:auto}
+.mark b{font:500 24px var(--serif);letter-spacing:.3em;color:var(--gold)}
+nav{display:flex;gap:24px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--gold)}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:720px){nav a:not(.btn){display:none}.mark b{font-size:20px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Sunehri home"><img src="images/sprig.png" alt=""><b>SUNEHRI</b></a>
+    <nav><a href="#pieces">Pieces</a><a href="#about">About</a><a href="#order">How to order</a><a class="btn solid js-wa" href="#">WhatsApp</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;text-align:center;padding:64px 0 40px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fffaf0 0%,#fff 62%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.logo{width:min(400px,74vw);margin:0 auto;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{font-size:clamp(34px,5vw,58px);font-style:italic;font-weight:400;margin-top:34px;animation:rise 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.hero p{font-size:18px;color:var(--mute);margin:14px auto 30px;max-width:30em;animation:rise 1.2s .5s both}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:rise 1.2s .65s both}
+.thread{display:block;width:100%;height:46px;margin-top:46px}
+.thread path{fill:none;stroke:var(--gold2);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:16 11;animation:stitch 6s linear infinite}
+@keyframes stitch{to{stroke-dashoffset:-270}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.shine{background:linear-gradient(100deg,var(--gold) 40%,#f0d58f 50%,var(--gold) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+</style>
+<section class="hero" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="logo" src="images/logo.png" alt="Sunehri — Modern Indian Heirlooms">
+    <h1>Zardozi, made <span class="shine">to be passed down.</span></h1>
+    <p>Hand-embroidered potlis in gold thread, pearl and velvet.</p>
+    <div class="acts">
+      <a class="btn solid" href="#pieces">See the pieces</a>
+      <a class="btn line js-wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <svg class="thread" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23 C100 3 200 43 300 23 S500 3 600 23 S800 43 900 23 S1100 3 1200 23"/></svg>
+</section>
+
+<style>
+.strip{overflow:hidden;padding:6px 0 70px}
+.track{display:flex;gap:18px;width:max-content;animation:slide 48s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track img{width:220px;height:280px;object-fit:cover;border-radius:110px 110px 10px 10px;transition:transform .4s}
+.track img:hover{transform:translateY(-8px) rotate(-1.5deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:600px){.track img{width:160px;height:204px}}
+</style>
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.pieces{padding:20px 0 90px}
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px var(--sans);cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.card{display:flex;flex-direction:column;transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 14px 30px rgba(60,45,20,.12)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover img{transform:scale(1.06)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,180,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s}
+.card:hover .ph::after{transform:translateX(120%)}
+.card.sold img{filter:grayscale(.7) brightness(.95);opacity:.75}
+.tag{position:absolute;top:12px;left:12px;z-index:1;font:500 12.5px var(--sans);padding:5px 12px;border-radius:999px;background:#fff;color:var(--ink)}
+.tag.av{background:var(--gold);color:#fff}
+.card .bd{padding:16px 4px 0;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:26px}
+.card .cat{font-size:13px;color:var(--gold)}
+.card .ds{font-size:14.5px;color:var(--mute);margin:0;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.card .pr{font:500 22px var(--serif)}
+.card .btn{min-height:44px;padding:0 18px;font-size:14px}
+.empty{color:var(--mute);padding:40px 0}
+</style>
+<section class="pieces" id="pieces">
+  <div class="wrap">
+    <div class="phead rv">
+      <h2>The pieces</h2>
+      <div class="chips" role="group" aria-label="Filter pieces">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="available" aria-pressed="false">Available</button>
+        <button data-f="sold" aria-pressed="false">Sold</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--soft);padding:96px 0;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.stack{position:relative;height:540px}
+.stack figure{position:absolute;margin:0;background:#fff;padding:10px 10px 38px;border-radius:4px;box-shadow:0 18px 40px rgba(60,45,20,.18);transition:transform .5s;animation:float 7s ease-in-out infinite}
+.stack figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.stack figcaption{font:italic 18px var(--serif);color:var(--mute);text-align:center;margin-top:8px}
+.stack figure:nth-child(1){width:52%;left:0;top:40px;--r:-7deg;animation-delay:0s}
+.stack figure:nth-child(2){width:50%;right:2%;top:0;--r:5deg;animation-delay:-2.3s}
+.stack figure:nth-child(3){width:46%;left:26%;top:210px;--r:-2deg;animation-delay:-4.6s;z-index:2}
+.stack figure:hover{z-index:3;animation-play-state:paused;transform:rotate(0) scale(1.04)}
+@keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-12px)}}
+.word{font:italic 500 clamp(54px,7vw,84px)/1 var(--serif);color:var(--gold)}
+.pron{color:var(--mute);font-size:15px;margin:10px 0 26px}
+.pron i{font-family:var(--serif);font-size:19px}
+.about p{font-size:17.5px;max-width:33em;margin:0 0 16px}
+.sign{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sign b{font:400 46px/1 "Pinyon Script",cursive;color:var(--gold)}
+.sign span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:40px}.stack{height:min(460px,108vw);max-width:520px;width:100%;margin:0 auto}.stack figure:nth-child(3){top:44%}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="stack rv">
+      <figure><img src="images/mor-potli.jpg" alt="Black velvet potli covered in gold zardozi"><figcaption>Mor</figcaption></figure>
+      <figure><img src="images/titli-potli.jpg" alt="Gold tissue potli with zardozi butterflies"><figcaption>Titli</figcaption></figure>
+      <figure><img src="images/mayur-potli.jpg" alt="Maroon velvet potli with peacock medallion"><figcaption>Mayur</figcaption></figure>
+    </div>
+    <div class="rv">
+      <div class="word">sunehri</div>
+      <div class="pron">su·neh·ri &nbsp;·&nbsp; <i>adjective</i> &nbsp;·&nbsp; golden</div>
+      <p>Sunehri began with Arti Gupta’s love for Indian craftsmanship, and for pieces that get wrapped in muslin and handed down.</p>
+      <p>Every potli is worked in zardozi: gold thread, beads and pearls, stitched by hand onto velvet and silk. It is a centuries-old craft, made here for weddings, festivals and evenings today, and for whoever inherits it next.</p>
+      <p>No two pieces are the same, and most are never repeated.</p>
+      <div class="sign"><b>Arti Gupta</b><span>Founder</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.order{padding:90px 0 70px;text-align:center}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:34px 0 54px;font:500 clamp(24px,3vw,32px) var(--serif)}
+.flow span{display:inline-flex;align-items:center;gap:12px}
+.flow em{font-style:normal;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold2);display:inline-grid;place-items:center;color:var(--gold);font-size:20px}
+.flow .ar{color:var(--gold2);font-size:26px}
+.faq{max-width:760px;margin:0 auto;text-align:left}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:500 22px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:26px;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:8px 0 4px;font-size:15.5px}
+@media(max-width:600px){.flow .ar{display:none}.flow{flex-direction:column}}
+</style>
+<section class="order" id="order">
+  <div class="wrap">
+    <h2 class="rv">How to order</h2>
+    <div class="flow rv"><span><em>1</em>Pick a piece</span><span class="ar">→</span><span><em>2</em>Tap WhatsApp</span><span class="ar">→</span><span><em>3</em>We take it from there</span></div>
+    <div class="faq rv">
+      <details><summary>Do you ship across India?</summary><p>Yes. Tell us your city on WhatsApp and we’ll confirm delivery time and charges.</p></details>
+      <details><summary>A piece I like is sold. Can you make another?</summary><p>Send us the piece and we’ll tell you what’s possible.</p></details>
+      <details><summary>How do I care for zardozi?</summary><p>Store it wrapped in soft cotton or muslin, away from damp. Keep perfume and water off the embroidery. Dry-clean only.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:20px 0 96px;text-align:center}
+.box{position:relative;border:1px solid var(--line);border-radius:24px;padding:60px 20px;background:radial-gradient(ellipse at 50% 0%,#fff6e3,#fff 70%);overflow:hidden}
+.box img{width:64px;margin:0 auto 14px;animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.box p{color:var(--mute);margin:12px auto 26px;max-width:30em;font-size:17px}
+.box .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.box small{display:block;margin-top:18px;color:var(--mute);font-size:14.5px}
+footer{background:var(--taupe);color:#efe6d6;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:#f2d99a}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box rv">
+      <img src="images/sprig.png" alt="">
+      <h2>Found a piece you love?</h2>
+      <p>Message us on WhatsApp. We’ll send more photos, close-ups and the details.</p>
+      <div class="acts">
+        <a class="btn solid js-wa" href="#">WhatsApp +91 98101 10235</a>
+        <a class="btn line js-ig" href="https://ig.me/m/be.sunehri" target="_blank" rel="noopener">DM on Instagram</a>
+      </div>
+      <small>WhatsApp: +91 98101 10235 · Instagram: @be.sunehri</small>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Sunehri · Modern Indian Heirlooms</span><a href="https://www.instagram.com/be.sunehri/" target="_blank" rel="noopener">@be.sunehri</a></div></footer>
+
+<script>
+{
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  whatsapp: "919810110235",
+  instagram: "be.sunehri",
+  // Catalogue sheet (must be shared as "Anyone with the link: Viewer")
+  sheetId: "1DYd3fdF0hn-HK1JwB8pfjhzxEcKGRNvZ2n3NcdG0UCY"
+};
+/* Backup pieces, shown only if the sheet can't be reached */
+const DEFAULT = [
+  {name:"Mor potli",category:"Potli",price:"",status:"Available",photo:"images/mor-potli.jpg",description:"Black velvet worked edge to edge in gold zardozi — flowers, butterflies and a pair of peacocks, with a pearl-tassel drawstring."},
+  {name:"Tota potli",category:"Potli",price:"",status:"Available",photo:"images/tota-potli.jpg",description:"Black velvet with a green parrot at the heart of a gold floral spray, pearl buttis and gold tassels."},
+  {name:"Titli potli",category:"Potli",price:"",status:"Available",photo:"images/titli-potli.jpg",description:"Gold tissue with butterflies and blooms in gold, coral and magenta, finished with a sequinned edge."},
+  {name:"Bagh potli",category:"Potli",price:"",status:"Available",photo:"images/bagh-potli.jpg",description:"Bottle-green velvet garden of gold zardozi flowers and butterflies, with pearl cluster tassels."},
+  {name:"Jaali potli",category:"Potli",price:"",status:"Available",photo:"images/jaali-potli.jpg",description:"Black velvet with a gold lattice of jewelled flowers, pearl handle and beaded side tassels."},
+  {name:"Mayur potli",category:"Potli",price:"",status:"Available",photo:"images/mayur-potli.jpg",description:"Maroon velvet with a jewelled peacock medallion framed by gold vines and pearl flowers."},
+  {name:"Shikargah potli",category:"Potli",price:"",status:"Available",photo:"images/shikargah-potli.jpg",description:"Dense gold zardozi on black velvet — a peacock flanked by deer among flowers."},
+  {name:"Gulab potli",category:"Potli",price:"",status:"Available",photo:"images/gulab-potli.jpg",description:"Antique-gold silk with ruby-red roses in pearl and bead work, and long pearl tassels."},
+  {name:"Zardozi border",category:"Borders & trims",price:"",status:"Available",photo:"images/zardozi-borders.jpg",description:"Black border with gold zardozi flowers, pearls and green stones — for dupattas, blouses and jackets."}
+];
+/* ==================================== */
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=name=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(name?`Hi Sunehri! I'd love to know more about the ${name}.`:`Hi Sunehri! I'd love to know more about your pieces.`)}`;
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa("");a.target="_blank";a.rel="noopener";});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Drive share link -> direct image */
+const img=u=>{u=(u||"").trim();const m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);return m&&u.includes("google")?`https://lh3.googleusercontent.com/d/${m[1]}=w900`:u;};
+
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])));}
+
+let items=[],filter="all";
+const st=s=>{s=(s||"").toLowerCase();return s.startsWith("sold")?"sold":s.startsWith("hid")?"hidden":s.includes("order")?"order":"available";};
+const label={available:"Available",sold:"Sold",order:"Made to order"};
+const price=p=>{p=(p||"").trim();if(!p)return"Price on request";return/^\d[\d,]*$/.test(p)?"₹"+Number(p.replace(/,/g,"")).toLocaleString("en-IN"):p;};
+const shown=()=>items.filter(i=>st(i.status)!=="hidden");
+
+function render(){
+  const g=document.getElementById('grid');
+  const list=shown().filter(i=>filter==="all"||(filter==="sold"?st(i.status)==="sold":st(i.status)!=="sold"));
+  g.innerHTML=list.length?list.map((i,n)=>{const s=st(i.status);return `<article class="card ${s} rv" style="transition-delay:${(n%4)*90}ms">
+    <div class="ph"><img loading="lazy" src="${esc(img(i.photo))}" alt="${esc(i.name)}"><span class="tag ${s==="available"?"av":""}">${label[s]}</span></div>
+    <div class="bd"><span class="cat">${esc(i.category)}</span><h3>${esc(i.name)}</h3><p class="ds">${esc(i.description)}</p>
+    <div class="row"><span class="pr">${s==="sold"?"Sold":esc(price(i.price))}</span>
+    <a class="btn ${s==="sold"?"line":"solid"}" href="${esc(wa(i.name))}" target="_blank" rel="noopener">${s==="sold"?"Ask for similar":"Enquire"}</a></div></div></article>`}).join(""):`<p class="empty">Nothing here right now. Message us to hear about new pieces.</p>`;
+  g.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}
+function strip(){
+  const ph=shown().map(i=>img(i.photo)).filter(Boolean);
+  const set=ph.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join("");
+  document.getElementById('track').innerHTML=set+set;
+}
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+async function load(){
+  items=DEFAULT;
+  try{
+    const r=await fetch(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`);
+    if(r.ok){const rows=parseCSV(await r.text()).filter(x=>x.name);if(rows.length)items=rows;}
+  }catch(e){}
+  render();strip();
+}
+items=DEFAULT;render();strip();load();
+
+/* gold sparkles in the hero */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,parts=[],run=true;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+const mk=(x,y,burst)=>({x:x??Math.random()*W,y:y??Math.random()*H,r:burst?1+Math.random()*2.2:.8+Math.random()*2.4,vx:burst?(Math.random()-.5)*1.6:(Math.random()-.5)*.15,vy:burst?(Math.random()-.5)*1.6-.4:-(.12+Math.random()*.3),t:Math.random()*6.28,life:burst?1:Infinity,star:Math.random()<.35});
+function star(p,a){cx.globalAlpha=a;cx.fillStyle=p.star?"#c99a3e":"#e2c27a";cx.beginPath();if(p.star){const r=p.r*2.2;cx.moveTo(p.x,p.y-r);cx.quadraticCurveTo(p.x,p.y,p.x+r,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y+r);cx.quadraticCurveTo(p.x,p.y,p.x-r,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y-r);}else cx.arc(p.x,p.y,p.r,0,6.29);cx.fill();}
+function tick(){if(!run)return;cx.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.t+=.04;if(p.life!==Infinity){p.life-=.018;p.vy+=.02;}
+    if(p.y<-10&&p.life===Infinity){p.y=H+10;p.x=Math.random()*W;}
+    star(p,p.life===Infinity?.25+.45*Math.abs(Math.sin(p.t)):Math.max(p.life,0));}
+  cx.globalAlpha=1;requestAnimationFrame(tick);}
+if(!still){size();for(let i=0;i<Math.round(W/22);i++)parts.push(mk());tick();
+  addEventListener('resize',size);
+  const hero=document.querySelector('.hero');let last=0;
+  hero.addEventListener('pointermove',e=>{const n=performance.now();if(n-last<40)return;last=n;const b=cv.getBoundingClientRect();for(let i=0;i<2;i++)parts.push(mk(e.clientX-b.left,e.clientY-b.top,true));});
+  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)tick();}).observe(hero);
+}
+}
+</script>
+</body>
+</html>
