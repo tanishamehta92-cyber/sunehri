@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunehri | Modern Indian Heirlooms</title>
-<meta name="claude:search" content="A one-page website for Sunehri, a small label making hand-embroidered zardozi potli bags. Visitors browse one-of-a-kind pieces, see which are available or sold, and enquire on WhatsApp. White pages with gold serif lettering, drifting gold sparkles, a scrolling photo strip and tilted photo cards, like a boutique lookbook.">
+<meta name="claude:search" content="A one-page website for Sunehri, a small label making hand-embroidered zardozi potli bags. Visitors browse one-of-a-kind pieces, see which are available or sold, and enquire on WhatsApp. White pages with gold serif lettering, drifting gold sparkles and tilted photo cards, like a boutique lookbook.">
 <meta name="description" content="Sunehri — hand-embroidered zardozi potlis and heirloom pieces. Made to be passed down.">
 <link rel="icon" href="images/sprig-icon.png">
 <meta property="og:title" content="Sunehri | Modern Indian Heirlooms">
@@ -81,18 +81,6 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
     </div>
   </div>
 </section>
-
-<style>
-.strip{overflow:hidden;padding:6px 0 70px}
-@media(max-width:600px){.strip{padding-bottom:40px}.pieces{padding-top:0}}
-.track{display:flex;gap:18px;width:max-content;animation:slide 48s linear infinite}
-.strip:hover .track{animation-play-state:paused}
-.track img{width:220px;height:280px;object-fit:cover;border-radius:110px 110px 10px 10px;transition:transform .4s}
-.track img:hover{transform:translateY(-8px) rotate(-1.5deg)}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media(max-width:600px){.track img{width:160px;height:204px}}
-</style>
-<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <style>
 .pieces{padding:20px 0 90px}
@@ -258,7 +246,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* Drive share link -> direct image */
 const img=(u,w=700)=>{u=(u||"").trim();const m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);return m&&u.includes("google")?`https://lh3.googleusercontent.com/d/${m[1]}=w${w}`:u;};
-const thumb=u=>{u=(u||"").trim();return /^images\/[^/]+$/.test(u)?u.replace("images/","images/thumb/"):img(u,400);};
 
 function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);rows.push(r)}
   const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])));}
@@ -279,11 +266,6 @@ function render(){
     <a class="btn ${s==="sold"?"line":"solid"}" href="${esc(wa(i.name))}" target="_blank" rel="noopener">${s==="sold"?"Ask for similar":"Enquire"}</a></div></div></article>`}).join(""):`<p class="empty">Nothing here right now. Message us to hear about new pieces.</p>`;
   g.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
-function strip(){
-  const ph=shown().map(i=>thumb(i.photo)).filter(Boolean);
-  const set=ph.map(p=>`<img src="${esc(p)}" alt="" width="300" height="375" decoding="async">`).join("");
-  document.getElementById('track').innerHTML=set+set;
-}
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
 
 /* scroll reveal */
@@ -296,9 +278,9 @@ async function load(){
     const r=await fetch(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`);
     if(r.ok){const rows=parseCSV(await r.text()).filter(x=>x.name);if(rows.length)items=rows;}
   }catch(e){}
-  render();strip();
+  render();
 }
-items=DEFAULT;render();strip();load();
+items=DEFAULT;render();load();
 
 /* gold sparkles in the hero */
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
