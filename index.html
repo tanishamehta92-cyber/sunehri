@@ -84,6 +84,15 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 <style>
 .pieces{padding:20px 0 90px}
+.gal{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.card:hover .gal img{transform:none}
+.card .ph::after{pointer-events:none}
+.dots{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;justify-content:center}
+.dots button{width:32px;height:36px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.65;box-shadow:0 0 3px rgba(0,0,0,.5);transition:all .2s}
+.dots button[aria-current]::before{opacity:1;transform:scale(1.3)}
 .phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:34px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px var(--sans);cursor:pointer;transition:all .2s}
@@ -252,6 +261,11 @@ const img=(u,w=700)=>{u=(u||"").trim();const m=u.match(/\/d\/([\w-]{20,})/)||u.m
 function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);rows.push(r)}
   const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])));}
 
+/* Up to 3 photos per piece: photo, photo 2, photo 3. One photo stays a plain image, more become a swipe gallery. */
+const photos=i=>[i.photo,i["photo 2"],i["photo 3"]].map(p=>img(p)).filter(p=>/^(https?:|images\/)/.test(p));
+const gallery=i=>{const ph=photos(i),pic=(p,n)=>`<img loading="lazy" decoding="async" width="560" height="700" src="${esc(p)}" alt="${esc(i.name)}${n?`, photo ${n+1}`:""}">`;
+  return ph.length<2?ph.map(pic).join(""):`<div class="gal" tabindex="0" role="group" aria-label="Photos of ${esc(i.name)}">${ph.map(pic).join("")}</div><div class="dots">${ph.map((_,n)=>`<button type="button" aria-label="Show photo ${n+1}"${n?"":' aria-current="true"'}></button>`).join("")}</div>`;};
+
 let items=[],filter="all";
 const st=s=>{s=(s||"").toLowerCase();return s.startsWith("sold")?"sold":s.startsWith("hid")?"hidden":s.includes("order")?"order":"available";};
 const label={available:"Available",sold:"Sold",order:"Made to order"};
@@ -262,11 +276,14 @@ function render(){
   const g=document.getElementById('grid');
   const list=shown().filter(i=>filter==="all"||(filter==="sold"?st(i.status)==="sold":st(i.status)!=="sold"));
   g.innerHTML=list.length?list.map((i,n)=>{const s=st(i.status);return `<article class="card ${s} rv" style="transition-delay:${(n%4)*90}ms">
-    <div class="ph"><img loading="lazy" decoding="async" width="560" height="700" src="${esc(img(i.photo))}" alt="${esc(i.name)}"><span class="tag ${s==="available"?"av":""}">${label[s]}</span></div>
+    <div class="ph">${gallery(i)}<span class="tag ${s==="available"?"av":""}">${label[s]}</span></div>
     <div class="bd"><span class="cat">${esc(i.category)}</span><h3>${esc(i.name)}</h3><p class="ds">${esc(i.description)}</p>
     <div class="row"><span class="pr">${s==="sold"?"Sold":esc(price(i.price))}</span>
     <a class="btn ${s==="sold"?"line":"solid"}" href="${esc(wa(i.name))}" target="_blank" rel="noopener">${s==="sold"?"Ask for similar":"Enquire"}</a></div></div></article>`}).join(""):`<p class="empty">Nothing here right now. Message us to hear about new pieces.</p>`;
   g.querySelectorAll('.rv').forEach(e=>io.observe(e));
+  g.querySelectorAll('.gal').forEach(v=>{const d=[...v.nextElementSibling.children];
+    d.forEach((b,n)=>b.addEventListener('click',()=>v.scrollTo({left:n*v.clientWidth,behavior:'smooth'})));
+    v.addEventListener('scroll',()=>{const n=Math.round(v.scrollLeft/v.clientWidth);d.forEach((b,k)=>k===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));},{passive:true});});
 }
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
 
