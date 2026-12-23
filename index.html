@@ -223,7 +223,9 @@ const CONFIG = {
   whatsapp: "919810110235",
   instagram: "be.sunehri",
   // Catalogue sheet (must be shared as "Anyone with the link: Viewer")
-  sheetId: "1DYd3fdF0hn-HK1JwB8pfjhzxEcKGRNvZ2n3NcdG0UCY"
+  sheetId: "1DYd3fdF0hn-HK1JwB8pfjhzxEcKGRNvZ2n3NcdG0UCY",
+  // The Catalogue tab (the gid in its URL), so tab order never matters
+  tabId: "200142245"
 };
 /* Backup pieces, shown only if the sheet can't be reached */
 const DEFAULT = [
@@ -275,7 +277,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 async function load(){
   items=DEFAULT;
   try{
-    const r=await fetch(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`);
+    const r=await fetch(`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1&gid=${CONFIG.tabId}&t=${Date.now()}`);
     if(r.ok){const rows=parseCSV(await r.text()).filter(x=>x.name);if(rows.length)items=rows;}
   }catch(e){}
   render();
