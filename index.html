@@ -98,8 +98,12 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:15px var(--sans);cursor:pointer;transition:all .2s}
 .chips button:hover{border-color:var(--gold)}
 .chips button[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
-.card{display:flex;flex-direction:column;transition:transform .35s}
+/* 1 to 4 pieces per row; a short last row sits centred */
+.grid{--n:1;display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+@media(min-width:568px){.grid{--n:2}}
+@media(min-width:846px){.grid{--n:3}}
+@media(min-width:1124px){.grid{--n:4}}
+.card{width:calc((100% - 28px*(var(--n) - 1))/var(--n) - .1px);display:flex;flex-direction:column;transition:transform .35s}
 .card:hover{transform:translateY(-6px)}
 .card .ph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 14px 30px rgba(60,45,20,.12)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
